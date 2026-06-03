@@ -1,0 +1,16 @@
+{
+  "name": "omdb_invalid_api_key",
+  "entries": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.omdbapi.com/?apikey=test_key&s=test&type=movie"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {"Content-Type": "application/json"},
+        "body": "{\"Response\":\"False\",\"Error\":\"Invalid API key!\"}"
+      }
+    }
+  ]
+}

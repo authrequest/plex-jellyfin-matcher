@@ -1,0 +1,16 @@
+{
+  "name": "tmdb_details_155",
+  "entries": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.themoviedb.org/3/movie/155?api_key=test_key"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {"Content-Type": "application/json"},
+        "body": "{\"id\":155,\"title\":\"The Dark Knight\",\"original_title\":\"The Dark Knight\",\"release_date\":\"2008-07-16\",\"runtime\":152,\"overview\":\"Batman raises the stakes in his war on crime.\",\"genres\":[{\"id\":28,\"name\":\"Action\"},{\"id\":80,\"name\":\"Crime\"},{\"id\":18,\"name\":\"Drama\"}],\"belongs_to_collection\":{\"id\":531,\"name\":\"The Dark Knight Trilogy\"},\"imdb_id\":\"tt0468569\",\"vote_average\":8.5,\"vote_count\":32000}"
+      }
+    }
+  ]
+}

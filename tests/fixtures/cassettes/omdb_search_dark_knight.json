@@ -1,0 +1,16 @@
+{
+  "name": "omdb_search_dark_knight",
+  "entries": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.omdbapi.com/?apikey=test_key&s=The+Dark+Knight&type=movie&y=2008"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {"Content-Type": "application/json"},
+        "body": "{\"Search\":[{\"Title\":\"The Dark Knight\",\"Year\":\"2008\",\"imdbID\":\"tt0468569\",\"Type\":\"movie\",\"Poster\":\"https://m.media-amazon.com/images/M/MV5B.jpg\"},{\"Title\":\"The Dark Knight Rises\",\"Year\":\"2012\",\"imdbID\":\"tt1345836\",\"Type\":\"movie\",\"Poster\":\"https://m.media-amazon.com/images/M/MV5B2.jpg\"}],\"Response\":\"True\",\"totalResults\":\"2\"}"
+      }
+    }
+  ]
+}

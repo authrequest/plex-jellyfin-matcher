@@ -1,0 +1,16 @@
+{
+  "name": "tmdb_search_dark_knight_2008",
+  "entries": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.themoviedb.org/3/search/movie?api_key=test_key&query=The+Dark+Knight&year=2008&page=1"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {"Content-Type": "application/json"},
+        "body": "{\"page\":1,\"results\":[{\"id\":155,\"title\":\"The Dark Knight\",\"original_title\":\"The Dark Knight\",\"release_date\":\"2008-07-16\",\"overview\":\"Batman raises the stakes in his war on crime.\",\"genre_ids\":[28,80,18],\"original_language\":\"en\",\"popularity\":73.4,\"vote_count\":32000,\"vote_average\":8.5},{\"id\":411,\"title\":\"The Dark Knight Rises\",\"original_title\":\"The Dark Knight Rises\",\"release_date\":\"2012-07-16\",\"overview\":\"Eight years after the Joker's reign of anarchy.\",\"genre_ids\":[28,80,18],\"original_language\":\"en\",\"popularity\":50.2,\"vote_count\":18000,\"vote_average\":7.8}],\"total_pages\":1,\"total_results\":2}"
+      }
+    }
+  ]
+}

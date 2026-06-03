@@ -1,0 +1,16 @@
+{
+  "name": "tmdb_details_404",
+  "entries": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.themoviedb.org/3/movie/99999999?api_key=test_key"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {"Content-Type": "application/json"},
+        "body": "{\"status_code\":34,\"status_message\":\"The resource you requested could not be found.\"}"
+      }
+    }
+  ]
+}

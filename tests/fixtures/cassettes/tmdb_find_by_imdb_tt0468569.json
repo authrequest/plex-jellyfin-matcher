@@ -1,0 +1,16 @@
+{
+  "name": "tmdb_find_by_imdb_tt0468569",
+  "entries": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.themoviedb.org/3/find/tt0468569?api_key=test_key&external_source=imdb_id"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {"Content-Type": "application/json"},
+        "body": "{\"movie_results\":[{\"id\":155,\"title\":\"The Dark Knight\",\"original_title\":\"The Dark Knight\",\"release_date\":\"2008-07-16\",\"overview\":\"Batman raises the stakes in his war on crime.\",\"genre_ids\":[28,80,18],\"original_language\":\"en\"}],\"person_results\":[],\"tv_results\":[],\"tv_episode_results\":[],\"tv_season_results\":[]}"
+      }
+    }
+  ]
+}

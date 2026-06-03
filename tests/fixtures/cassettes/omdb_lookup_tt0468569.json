@@ -1,0 +1,16 @@
+{
+  "name": "omdb_lookup_tt0468569",
+  "entries": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.omdbapi.com/?apikey=test_key&i=tt0468569&tomatoes=true"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {"Content-Type": "application/json"},
+        "body": "{\"Title\":\"The Dark Knight\",\"Year\":\"2008\",\"Rated\":\"PG-13\",\"Released\":\"18 Jul 2008\",\"Runtime\":\"152 min\",\"Genre\":\"Action, Crime, Drama\",\"Director\":\"Christopher Nolan\",\"Writer\":\"Jonathan Nolan, Christopher Nolan\",\"Actors\":\"Christian Bale, Heath Ledger, Aaron Eckhart\",\"Plot\":\"When the menace known as the Joker wreaks havoc...\",\"Language\":\"English, Mandarin\",\"Country\":\"United States, United Kingdom\",\"Awards\":\"Won 2 Oscars. 153 wins & 165 nominations total\",\"Poster\":\"https://m.media-amazon.com/images/M/MV5B.jpg\",\"Ratings\":[{\"Source\":\"Internet Movie Database\",\"Value\":\"9.0/10\"},{\"Source\":\"Rotten Tomatoes\",\"Value\":\"94%\"},{\"Source\":\"Metacritic\",\"Value\":\"84/100\"}],\"Metascore\":\"84\",\"imdbRating\":\"9.0\",\"imdbVotes\":\"2,500,000\",\"imdbID\":\"tt0468569\",\"Type\":\"movie\",\"DVD\":\"N/A\",\"BoxOffice\":\"$533,316,061\",\"Production\":\"N/A\",\"Website\":\"N/A\",\"Response\":\"True\"}"
+      }
+    }
+  ]
+}
