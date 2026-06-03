@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plex-matcher"
+version = "0.0.1"
+description = "Plex-style metadata matching engine for Jellyfin (and other media servers). RE of the Plex Movie / Plex Series agent scoring algorithm."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "Plex_Patch RE notes" }]
+dependencies = [
+    # stdlib-only by default. Add HTTP client, etc. as optional groups.
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+# Future: scraping-friendly HTTP if TMDB/IMDb APIs require it
+http = ["httpx>=0.27"]
+# CJK title transliteration (Japanese Kana/Kanji → Romaji)
+cjk = ["pykakasi>=2.0"]
+
+[project.scripts]
+plex-matcher = "plex_matcher.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+plex_matcher = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

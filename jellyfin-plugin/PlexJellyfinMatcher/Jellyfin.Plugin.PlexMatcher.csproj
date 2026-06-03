@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      Jellyfin 10.11.x targets .NET 9.0. The current LTS line
+      (May 2026) is Jellyfin 10.11.10. We don't support older
+      Jellyfin versions because the metadata provider API
+      (IRemoteMetadataProvider<TItemType, TItemInfo>) was
+      simplified in 10.10 and keeping the older signatures
+      working adds dead code.
+    -->
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>Jellyfin.Plugin.PlexMatcher</RootNamespace>
+    <AssemblyName>Jellyfin.Plugin.PlexMatcher</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>CS1591</NoWarn>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Jellyfin plugin manifest -->
+    <JellyfinPluginRepository>https://github.com/authrequest/plex-jellyfin-matcher</JellyfinPluginRepository>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Jellyfin.Controller is the server-side API. This is the same
+      reference the official Jellyfin plugins use. NuGet feed:
+      https://www.nuget.org/packages/Jellyfin.Controller/
+
+      Version 10.11.10 is the current stable (May 2026). Bump
+      via Dependabot (.github/dependabot.yml).
+    -->
+    <PackageReference Include="Jellyfin.Controller" Version="10.11.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Build the meta.json automatically. -->
+    <None Include="meta.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

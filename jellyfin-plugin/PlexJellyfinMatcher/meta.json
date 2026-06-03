@@ -1,0 +1,14 @@
+{
+  "category": "Metadata",
+  "description": "Plex-equivalent metadata matching via the plex-jellyfin-matcher HTTP service.",
+  "overview": "<p>Plex-grade metadata matching for Jellyfin.</p><p>Calls a local HTTP service (the Python <code>plex-matcher</code> daemon) that fans out to TMDB, OMDb, and other sources, then cross-validates candidates using the same scoring approach Plex uses for its cloud matching. Result: more accurate matches for movies and TV shows than Jellyfin's built-in agents.</p><p><b>Setup:</b> install the Python service, point this plugin at it (default: <code>http://127.0.0.1:8765</code>), and re-scan your library.</p>",
+  "targetAbi": "10.11.10",
+  "name": "Plex Matcher",
+  "id": "plex-matcher",
+  "version": "0.2.0",
+  "owner": "authrequest",
+  "changelog": "- Bump to Jellyfin 10.11 (.NET 9.0)\n- Initial release",
+  "artifacts": [
+    "Jellyfin.Plugin.PlexMatcher.dll"
+  ]
+}

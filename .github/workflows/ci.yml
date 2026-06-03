@@ -1,0 +1,130 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# CI for plex-jellyfin-matcher.
+#
+# Two pipelines:
+#   1. python — pytest + ruff + mypy on Python 3.11 and 3.12
+#   2. plugin  — dotnet build of the Jellyfin C# plugin
+#
+# Both run on push to main and on PRs targeting main.
+# Caches pip + ruff so re-runs are fast.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancel in-progress runs for the same branch / PR.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Default permissions: read-only, plus contents:write so dependabot
+# PRs can be merged by a maintainer without extra approval.
+permissions:
+  contents: read
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Python: lint + test
+  # ---------------------------------------------------------------------------
+  python:
+    name: Python (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Show toolchain
+        run: |
+          python --version
+          pip --version
+
+      # Install the package in editable mode + the test extras. httpx is
+      # only an optional dep (the runtime uses urllib); we don't need
+      # it in CI.
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+
+      # --- Lint ------------------------------------------------------------
+      - name: ruff check
+        run: ruff check src/ tests/
+
+      - name: ruff format --check
+        run: ruff format --check src/ tests/
+
+      - name: mypy --strict
+        run: mypy --strict src/plex_matcher/
+
+      # --- Test ------------------------------------------------------------
+      - name: pytest
+        run: pytest -v
+
+      # --- Coverage (informational; no codecov upload yet) -----------------
+      - name: pytest with coverage
+        if: matrix.python-version == '3.12'
+        run: |
+          python -m pip install pytest-cov
+          pytest --cov=plex_matcher --cov-report=xml --cov-report=term
+
+      - name: Upload coverage artifact
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.python-version }}
+          path: coverage.xml
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # Jellyfin C# plugin: dotnet build
+  # ---------------------------------------------------------------------------
+  plugin:
+    name: Jellyfin plugin (.NET ${{ matrix.dotnet-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Jellyfin 10.11.x targets .NET 9.0 (the current LTS).
+        # Bump the .NET line in tandem with the Jellyfin release.
+        dotnet-version: ["9.0.x"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET ${{ matrix.dotnet-version }}
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ matrix.dotnet-version }}
+
+      - name: Restore
+        working-directory: jellyfin-plugin/PlexJellyfinMatcher
+        run: dotnet restore
+
+      - name: Build (Release)
+        working-directory: jellyfin-plugin/PlexJellyfinMatcher
+        run: |
+          dotnet build -c Release --no-restore
+          # meta.json must be next to the output DLL for Jellyfin to
+          # recognize the assembly as a plugin.
+          test -f bin/Release/net9.0/meta.json
+          test -f bin/Release/net9.0/Jellyfin.Plugin.PlexMatcher.dll
+
+      - name: Test
+        working-directory: jellyfin-plugin/Jellyfin.Plugin.PlexMatcher.Tests
+        run: dotnet test -c Release --no-restore --verbosity normal

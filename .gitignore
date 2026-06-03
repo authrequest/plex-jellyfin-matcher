@@ -1,0 +1,38 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Editor / OS cruft
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local config
+.env
+.env.*
+*.pem
+*.key
+
+# Test artifacts
+coverage.xml
+*.log
+test_output.log
+
+# Benchmark libraries (large user data)
+examples/libraries/
+benchmarks/data/
+
+# C# / .NET
+jellyfin-plugin/**/bin/
+jellyfin-plugin/**/obj/
+

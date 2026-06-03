@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Dependabot config — keep deps + GitHub Actions up to date.
+#
+# Two ecosystems:
+#   - pip: matches the [project] and [project.optional-dependencies]
+#     sections in pyproject.toml.
+#   - github-actions: matches the `uses:` references in .github/workflows.
+
+version: 2
+
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # Group patch + minor updates so we don't drown in PRs.
+    groups:
+      python-minor:
+        update-types: ["minor", "patch"]
+    # Ignore major bumps for now — they need manual review (httpx
+    # API has changed before).
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+
+  - package-ecosystem: "nuget"
+    directory: "/jellyfin-plugin/PlexJellyfinMatcher"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      dotnet-minor:
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "plugin-deps"
+      include: "scope"
