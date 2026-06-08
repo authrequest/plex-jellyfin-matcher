@@ -31,7 +31,7 @@
       Version 10.11.10 is the current stable (May 2026). Bump
       via Dependabot (.github/dependabot.yml).
     -->
-    <PackageReference Include="Jellyfin.Controller" Version="10.11.10" />
+    <PackageReference Include="Jellyfin.Controller" Version="10.11.11" />
   </ItemGroup>
 
   <ItemGroup>
